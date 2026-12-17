@@ -115,10 +115,11 @@ libxposed 的 `Hooker.intercept(chain)` 是**一个**回调；旧 API 是 before
 ```
 system
 com.android.phone
-com.android.location.fused
 com.xiaomi.location.fused
 com.oplus.location
 ```
+
+> `com.android.location.fused` 不在清单里：AOSP 清单里该包 `application` 的进程固定为 `system`（`sharedUserId=android.uid.system`），`FusedLocationService` 实际运行在 system_server（本机 `dumpsys activity services` 也是 `processName=system`）。它的 `FusedLocationProvider` hook 由 `system` 作用域在 `FakeLocation` 的 `"android"` 分支安装，单独勾这个包没有独立进程可注入。
 
 ⚠️ 清单里**没有** `com.android.settings`：曾为"隐藏开发者模式"加过，实测判定它违反红线且达不到目的，
 已于 `dd1a60a` 撤销；2026-09-17 那条功能整体移除（见下），现在连理由都不存在了。

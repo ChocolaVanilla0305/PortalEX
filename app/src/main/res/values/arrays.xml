@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  模块安装时向 LSPosed 申报的默认作用域：**只包含位置链路需要的 5 个系统进程**。
+  模块安装时向 LSPosed 申报的默认作用域：**只包含位置链路需要的 4 个系统进程**。
 
   摄像头模拟（Camera Mock）是唯一需要注入**用户应用**的功能：Camera2 的客户端类
   （CameraManager / CameraDeviceImpl / CaptureRequest.Builder）全在应用自己的进程里，
@@ -12,7 +12,6 @@
     <string-array name="xposed_scope">
         <item>android</item>
         <item>com.android.phone</item>
-        <item>com.android.location.fused</item>
         <item>com.xiaomi.location.fused</item>
         <item>com.oplus.location</item>
     </string-array>
