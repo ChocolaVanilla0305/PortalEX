@@ -203,7 +203,8 @@ class MockServiceViewModel : ViewModel() {
         lastPushedBearing = Double.NaN
         val lm = locationManager ?: return false
         val route = selectedRoute ?: return false
-        if (route.route.size < 2) return false
+        // 单点路线是合法坐标，模块侧 SET_ROUTE 专门支持；只有空路线无法定位。
+        if (route.route.isEmpty()) return false
         val (lats, lons, smooth) = buildUpload()
         val uploaded = MockServiceHelper.setRoute(lm, lats, lons, smooth)
         routeUploaded = uploaded
