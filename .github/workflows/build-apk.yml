@@ -7,6 +7,7 @@ name: Build Apks
 #   注册自己的应用并申请 AK，再把 AK 传给本工作流。
 #   除可选的 BAIDU_MAP_AK 外，本工作流不需要任何 Secret 即可跑通。
 
+# 自动 CI 已禁用：仅保留手动 workflow_dispatch。
 on:
   workflow_dispatch:
     inputs:
@@ -14,14 +15,6 @@ on:
         description: '百度地图 AK（留空则回退到本仓库 Secret BAIDU_MAP_AK）。注意：该值会记录在本次运行里。'
         required: false
         type: string
-  push:
-    branches: [ master ]
-    paths-ignore:
-      - '**.md'
-      - '**.txt'
-      - '.github/**'
-      - '.idea/**'
-      - '!.github/workflows/**'
 
 jobs:
   build:

@@ -1,19 +1,11 @@
-name: Pull Request Check
+name: Build Apk (Manual)
 
 # 与 build-apk.yml 同源：不需要任何私有数据即可跑通。
-# PR 事件没有 workflow_dispatch 输入，百度 AK 只能来自本仓库 Secret；
-# fork 来的 PR 拿不到 Secret，AK 会回退到占位符（不影响编译验证）。
+# 自动 CI 已禁用：仅保留手动 workflow_dispatch；本工作流没有输入，
+# 百度 AK 只能来自本仓库 Secret（未配置时回退到占位符，不影响编译验证）。
 
 on:
-  pull_request:
-    branches: [ master ]
-    paths-ignore:
-      - '**.md'
-      - '**.txt'
-      - '.gitignore'
-      - '.github/**'
-      - '.idea/**'
-      - '!.github/workflows/**'
+  workflow_dispatch:
 
 jobs:
   build:
